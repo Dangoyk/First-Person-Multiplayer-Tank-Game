@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tank Game - Online Multiplayer</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; overflow: hidden; font-family: system-ui, sans-serif; background: #111; color: #eee; }
+    #canvas-wrap { position: fixed; inset: 0; }
+    #ui {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.7), transparent);
+      pointer-events: none;
+    }
+    #ui .left { display: flex; align-items: center; gap: 16px; }
+    #ui .health { font-size: 18px; font-weight: bold; color: #8f8; }
+    #ui .health.low { color: #f88; }
+    #ui .players { color: #aaa; font-size: 14px; }
+    #connect-screen {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #1a1a2e;
+      z-index: 10;
+    }
+    #connect-screen.hidden { display: none; }
+    #connect-screen h1 { margin-bottom: 8px; font-size: 1.8rem; }
+    #connect-screen p { color: #888; margin-bottom: 24px; }
+    #connect-screen input {
+      width: 260px; padding: 10px 14px; margin-bottom: 12px;
+      border: 2px solid #444; border-radius: 8px;
+      background: #222; color: #eee; font-size: 16px;
+    }
+    #connect-screen button {
+      padding: 12px 28px;
+      border: none; border-radius: 8px;
+      background: #4a9; color: #fff;
+      font-size: 16px; font-weight: bold;
+      cursor: pointer;
+    }
+    #connect-screen button:hover { background: #5bb; }
+    #crosshair {
+      position: fixed;
+      left: 50%; top: 50%;
+      transform: translate(-50%, -50%);
+      width: 20px; height: 20px;
+      border: 2px solid rgba(255,255,255,0.8);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 5;
+    }
+    #crosshair.hidden { display: none; }
+    #click-to-play {
+      position: fixed; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(0,0,0,0.5); z-index: 9;
+      font-size: 1.2rem;
+    }
+    #click-to-play.hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div id="connect-screen">
+    <h1>Tank Game</h1>
+    <p>Online first-person multiplayer. Run the server with <code>npm start</code>.</p>
+    <input type="text" id="server-url" placeholder="ws://localhost:8080 (default: same host)">
+    <button id="connect-btn">Connect &amp; Play</button>
+  </div>
+
+  <div id="ui">
+    <div class="left">
+      <span id="health-display" class="health">100</span>
+      <span id="players-display" class="players">0 players</span>
+    </div>
+  </div>
+
+  <div id="click-to-play" class="hidden">Click to lock pointer and play</div>
+  <div id="crosshair" class="hidden"></div>
+  <div id="canvas-wrap"></div>
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+  <script type="module" src="client.js"></script>
+</body>
+</html>
